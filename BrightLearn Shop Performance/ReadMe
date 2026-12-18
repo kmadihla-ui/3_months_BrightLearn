@@ -1,0 +1,26 @@
+BrightLearn | Shop Performance Analysis
+
+Overview
+Retail sales analysis using customer, order, payment and product datasets to identify sales trends and business improvement opportunities.
+Tools: Databricks, Python, SQL, Delta Lake, Miro and Jira.
+Methodology
+Cleaned and integrated four datasets, validated missing values and duplicates, and calculated sales using Completed orders with Paid payments and positive quantities.
+Key Results
+Metric	Result
+Calculated Sales Value	R2,979,092.85
+Qualifying Orders	42,559
+Average Order Value	R70.00
+H1 2026 Revenue Change	−25.94%
+Findings
+-Electronics generated the highest sales value by category.
+- Tehran was the highest-revenue city.
+- Regular customers contributed the most revenue.
+- Revenue declined significantly during the first half of 2026.
+
+Recommendations
+1. Investigate declining sales and order volumes.
+2. Strengthen customer retention and review high-performing products.
+3. Improve customer data completeness.
+Deliverables
+Databricks notebooks, SQL analysis, interactive dashboard, Miro flowchart and Jira Gantt chart.
+Note: Figures represent calculated sales value, not audited accounting revenue.
