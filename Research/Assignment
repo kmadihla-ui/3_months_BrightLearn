@@ -1,0 +1,285 @@
+BrightLearn | Machine Learning Research | Katlego Madihlaba
+Machine Learning Research Assignment
+BrightLearn · Data & AI Academy
+Katlego Madihlaba
+20 December 2026
+Research report | Parts A–D
+
+
+Contents
+Part A — Machine Learning Fundamentals
+Part B — Supervised and Unsupervised Learning
+Part C — Data Preparation
+Part D — Further Research (five questions)
+References · AI Use Declaration
+Part A — What Is Machine Learning?
+
+
+
+A1. Definition and comparison
+Machine learning is an approach to computing that uses mathematical algorithms to learn patterns from data.
+The model can then use those patterns to predict an outcome when it receives new information. It can use
+labelled or unlabelled data, depending on the learning method. A model does not automatically need a computer
+cluster or a very large dataset (IBM, n.d.-a). In traditional programming, a developer writes the rules that process
+the information. In machine learning, the algorithm learns useful patterns during training. For example, a
+hospital system could use a fixed rule to flag everyone with several prior admissions. A machine learning model
+instead uses past patient features and known outcomes to estimate readmission risk. A prediction is not a
+guarantee.
+Simple diagram: Traditional: data + manually written rules output. Supervised ML: labelled examples → →
+training algorithm learned model prediction on new data. → →
+A2. AI, machine learning, deep learning and data science
+Artificial intelligence (AI) is the broader area of systems that perform tasks associated with human intelligence.
+Machine learning is one part of AI, where algorithms learn from data. Deep learning is a further part of machine
+learning that uses neural networks with multiple layers. Data science involves gathering, cleaning, analysing and
+presenting information to support decisions. It overlaps with AI and machine learning but also uses statistics and
+visualisation without AI (IBM, n.d.-a; IBM, n.d.-b).
+Relationship diagram: AI machine learning deep learning; data science overlaps with AI/ML rather than ⊃ ⊃
+sitting fully inside them.
+A3. Six core concepts using the hospital-readmission dataset
+Term Definition and example
+Dataset An organised group of records. The practice dataset
+contained 3,000 synthetic patient records.
+BrightLearn | Machine Learning Research | Katlego Madihlaba
+Feature An input variable used to learn patterns, such as age,
+length of stay or previous admissions.
+Label/target The known result during supervised training:
+readmitted within 30 days, Yes or No.
+Model A mathematical representation learned from data; for
+example, a fitted logistic-regression model.
+Training The process of fitting a model using patient features
+and known readmission outcomes.
+Prediction The model output for a new patient record: a
+predicted class or estimated readmission probability.
+A4. Three documented uses in Africa
+First, the World Bank describes Tala Finance using machine learning and mobile data points for credit scoring in
+Kenya. The inputs include available digital and applicant information; the output is an assessment used to decide
+whether and how to offer credit. Lenders and applicants may benefit from faster decisions, although privacy and
+unfair exclusion remain concerns (World Bank, n.d.).
+Second, PlantVillage Nuru has been used with farmers in Kenya and elsewhere in Africa to recognise crop disease
+and pest damage from photographs. The input is a picture of a plant, and the output is a disease or damage
+classification. Farmers and extension workers benefit from earlier diagnosis and better decisions about treatment
+(CGIAR, n.d.).
+Third, Mastercard describes Decision Intelligence Pro as using AI and behavioural information to assess
+transaction risk. The input is transaction and cardholder behaviour data, and the output is a risk assessment that
+supports fraud decisions. Banks, businesses and cardholders may benefit from faster fraud detection and fewer
+false declines (Mastercard, 2026). This is a regional financial-services example rather than proof that a named
+South African bank uses a specific implementation.
+A5. Typical workflow
+The first stage is defining the business problem and stakeholder requirements. For the hospital example, the
+question was whether patient information could help predict readmission within 30 days. The next stage is
+collecting suitable records and checking the permission to use them. Data preparation follows: inspect missing
+values, duplicates, categories, unusual values and feature types. This can take a long time because poor data
+quality can give poor predictions. We then select an algorithm, fit it using training data and evaluate it on data
+not used for fitting. A suitable model might eventually be deployed and monitored, but the student hospital model
+was not deployed in a real clinical system (scikit-learn developers, n.d.-a).
+Part B — Supervised and Unsupervised Learning
+B1–B2. Definitions
+Supervised learning uses labelled data: the model receives input variables and known answers and learns how to
+predict an answer for new data. An example is predicting whether a patient will be readmitted. Unsupervised
+learning still receives data, but it does not receive predefined target answers. Instead, the algorithm finds
+patterns or groups, for example grouping shoppers by similar purchasing behaviour (IBM, n.d.-a).
+B3. Comparison
+Area Supervised Unsupervised
+Goal Predict a known target Find structures or patterns
+BrightLearn | Machine Learning Research | Katlego Madihlaba
+Training data Inputs with labels Inputs without target labels
+Tasks Classification; regression Clustering; dimensionality
+reduction
+Algorithms Logistic regression; decision tree K-means; PCA
+Success Classification: F1/recall; regression:
+MAE
+Clustering: silhouette score; PCA:
+explained variance
+Application Hospital readmission prediction Grouping supermarket customers
+B4. Classification versus regression
+Classification predicts a class or category, such as Yes/No for hospital readmission or spam/not spam. Regression
+predicts a numerical quantity, such as a property price in rand or the number of sales expected next month. Both
+can use labelled examples, but the type of target is different (scikit-learn developers, n.d.-b).
+B5. Clustering versus dimensionality reduction
+Clustering groups observations according to similarity, such as customers with similar basket sizes.
+Dimensionality reduction produces a smaller number of variables that preserve useful information from many
+original features. PCA is one such approach and can help with visualisation or simplifying a dataset. Finding
+clusters is not the same as reducing the number of columns (scikit-learn developers, n.d.-b).
+B6. Scenario classification
+Scenario Learning type and task Reason
+House selling price from size and
+suburb
+Supervised regression Known historical prices; numeric
+output.
+Customers grouped by habits
+without labels
+Unsupervised clustering Group structure not given in
+advance.
+SMS identified as spam Supervised classification Known spam/not-spam labels.
+Final mark from term marks Supervised regression Final mark is a numeric target.
+Products grouped by sales
+patterns
+Unsupervised clustering Similar patterns without
+predefined product groups.
+B7. scikit-learn classes
+Class and module Type Purpose
+sklearn.linear_model.LinearRegr
+ession
+Supervised Predict continuous values.
+sklearn.linear_model.LogisticRe
+gression
+Supervised Predict classes and probabilities.
+sklearn.tree.DecisionTreeClassifi
+er
+Supervised Classify using decision splits.
+sklearn.neighbors.KNeighborsCl
+assifier
+Supervised Classify using neighbouring
+examples.
+sklearn.cluster.KMeans Unsupervised Group observations into clusters.
+sklearn.decomposition.PCA Unsupervised Reduce dimensions using principal
+components.
+Class names and module locations are given in the scikit-learn user guide and API reference (scikit-learn
+developers, n.d.-b).
+BrightLearn | Machine Learning Research | Katlego Madihlaba
+Part C — Preparing the Data
+C1. First exploration and cleaning
+When I open a new dataset, I first check the number of records, columns, types and missing values. pandas
+provides df.info(), df.describe(), df.isnull().sum() and df.duplicated().sum(). Duplicate rows must be checked
+before removing them because two similar records may sometimes be valid separate events. Wrong types can be
+converted using astype() or to_datetime(); verified duplicates can be removed with drop_duplicates() (pandas
+developers, n.d.).
+C2. Missing information
+Missing rows can be removed with dropna(), but this may remove too much data, especially in a small sample.
+We can also fill values with a mean, median, most frequent category or a constant. Median is safer than mean for
+skewed values with extreme outliers. SimpleImputer learns the replacement values from training records and
+applies them to the test records. The replacement method must reflect what the missing value means, not simply
+produce a full table (scikit-learn developers, n.d.-c).
+C3. Encoding categories
+Many machine learning estimators require numeric input rather than raw strings such as “Gauteng” or
+“Prepaid”. LabelEncoder is mainly suitable for the target labels, not for arbitrary nominal features.
+OrdinalEncoder is appropriate when categories have a real order, such as low, medium and high. OneHotEncoder
+or pandas.get_dummies() creates indicator columns for categories without introducing a false ranking. Nominal
+categories have no natural order; ordinal categories do. One-hot encoding hundreds of unique values can
+produce many sparse columns and increase memory or overfitting risk (scikit-learn developers, n.d.-d).
+C4. Scaling
+Features can have different units: salary may be in thousands while age is in tens. KNN, logistic regression with
+regularisation and SVM may become sensitive to these scales. StandardScaler standardises values relative to a
+mean and standard deviation. MinMaxScaler places values into a chosen range, commonly zero to one.
+RobustScaler uses the median and interquartile range, reducing sensitivity to extreme observations. Decision
+trees and random forests generally do not require scaling because they split on feature values, not distances
+(scikit-learn developers, n.d.-c).
+C5. Training and test split
+A common choice is 80% training data and 20% test data. The test set gives a more honest indication of
+performance on unseen records. random_state makes random splitting reproducible, while stratify helps
+preserve the relative share of categories across sets. Data leakage happens when the model gains information
+from the test set during training. Therefore split first, call fit() or fit_transform() on the training features only, and
+then call transform() on the test features. fit() learns transformation parameters; transform() applies them;
+fit_transform() performs both on the supplied data (scikit-learn developers, n.d.-a).
+C6. Outliers
+A boxplot can highlight unusual values. The IQR rule flags values below Q1 1.5 × IQR or above Q3 + 1.5 × IQR; z- −
+scores identify unusually distant standardised observations. An age of 500 may be a data-capture mistake, while a
+genuinely very large hospital bill may be important. Not every outlier should be deleted. I would inspect it and
+document the decision first (pandas developers, n.d.).
+C7. Feature engineering
+Feature engineering means creating useful variables from existing data. Examples include extracting a month
+from an admission date using pd.to_datetime(...).dt.month and calculating age from a birth year. A correlation
+matrix such as df.corr() can help identify strongly related numeric features, but correlation alone does not prove 
+BrightLearn | Machine Learning Research | Katlego Madihlaba
+usefulness or causation. We should also ensure engineered features would be available when a prediction is
+needed (pandas developers, n.d.).
+C practical notebook
+The accompanying .ipynb file creates a small synthetic student-support dataset. It shows the shape, types, missing
+values, duplicate checking, missing-data imputation, one-hot encoding, scaling of two numeric features and an
+80/20 stratified train/test split. The preprocessing pipeline is fitted only on training records. These educational
+records do not describe actual BrightLearn students; the notebook is a demonstration and not an operational
+dropout model.
+Part D — Further Research: Five Questions
+D1. Overfitting and underfitting
+Overfitting happens when a machine learning model learns the training data too closely, including noise that
+may not apply to new data. The result can be high training performance but much weaker test performance.
+Underfitting is the opposite problem: the model is too simple, so it cannot learn enough of the pattern even on the
+training records. For example, a decision tree with too many branches may memorise patients, while an overly
+restricted tree may miss useful relationships. We compare training and validation scores to identify these
+problems. If both scores are low, underfitting is possible. If training score is high and validation is much lower,
+overfitting is possible. Solutions include better features, regularisation, sensible model complexity and more
+representative training data. A hold-out test set helps assess generalisation, but it should not be repeatedly used
+to choose settings. As the scikit-learn guidance explains, repeatedly selecting a model using the final test data can
+itself cause leakage (scikit-learn developers, n.d.-a).
+Sketch: Underfitting—train and validation performance both low; appropriate fit—both improve and remain
+close; overfitting—train performance keeps rising while validation performance worsens.
+D2. Measuring a model
+Model evaluation must match the business problem. Classification accuracy measures the share of predictions
+that are correct. Precision tells us the proportion of predicted positives that were truly positive, while recall tells
+us how many actual positives were found. F1 balances precision and recall. A confusion matrix shows true
+positives, false positives, true negatives and false negatives. In regression, mean absolute error (MAE) measures
+average absolute prediction error, root mean squared error (RMSE) puts more weight on large errors, and R²
+indicates how much variation is explained relative to a baseline. If one in 100 transactions is fraudulent, a model
+that always predicts “not fraud” reaches 99% accuracy while detecting no fraud. We should therefore assess
+precision and recall, using the cost of missed fraud and false alarms to set priorities. This is similar to the hospital
+readmission project, where a model can have reasonable accuracy while missing many actual readmissions.
+These measures should be interpreted alongside the test data and real operational costs (scikit-learn developers,
+n.d.-b).
+D3. Cross-validation
+A single train/test split can give a result that depends on which records happened to be selected. K-fold crossvalidation provides a stronger estimate by splitting the training records into k parts. With five folds, we train on
+four parts and validate on the fifth, repeating until every part has been used for validation. We then compare the
+five scores and calculate an average. If the scores vary greatly, model performance may not be stable. Stratified
+folds are useful in classification because they keep approximately similar class proportions in each fold. The final
+held-out test set should remain separate until model selection is finished. In scikit-learn, cross_val_score()
+performs cross-validation, while GridSearchCV can compare parameter combinations using cross-validation. To
+prevent data leakage, imputers, encoders and scalers should be inside a Pipeline so each fold fits its own 
+BrightLearn | Machine Learning Research | Katlego Madihlaba
+preprocessing steps (scikit-learn developers, n.d.-e). The benefit is more reliable model comparison, although
+fitting the model repeatedly uses additional computation.
+D7. Class imbalance
+Class imbalance occurs when one target class appears much more often than another. For instance, the
+readmission dataset contained more patients labelled “No” than “Yes”. A model may focus on the majority class
+because it can achieve high accuracy without identifying enough of the minority cases. Similar problems occur
+with fraud, customer churn and rare medical outcomes. We can assess minority-class recall, precision, F1 and the
+confusion matrix instead of depending only on accuracy. Possible responses include class weights, oversampling
+the minority class, undersampling the majority class and methods such as SMOTE, which creates synthetic
+minority examples. However, these methods should be applied only within training folds, never before splitting,
+otherwise artificial samples can leak into test records. The correct choice depends on the cost of false negatives
+compared with false positives. In medical settings, sensitivity is important, but increasing it can also lead to more
+false alerts. Therefore results must be interpreted carefully (scikit-learn developers, n.d.-b; scikit-learn
+developers, n.d.-a).
+D9. Pipelines
+A machine learning pipeline connects several processing steps into one repeatable workflow. For example, a
+dataset may require missing-value imputation, encoding categories, scaling numerical columns and fitting a
+classification model. If we run these steps manually, we may accidentally use different transformations on
+training and test data. sklearn.pipeline.Pipeline joins these steps, while sklearn.compose.ColumnTransformer
+applies different transformations to chosen columns. A numeric column can receive median imputation and
+StandardScaler, while a categorical column receives most-frequent imputation and OneHotEncoder. By fitting the
+pipeline only on the training data, the imputation values, category list and scaling statistics are learned without
+looking at the test data. The test set then passes through the already-fitted transformations. This helps prevent
+leakage and makes cross-validation more reliable, because preprocessing is repeated correctly inside every fold.
+It also makes the model easier to reproduce and deploy. The notebook accompanying this report demonstrates
+this approach with an educational dataset (scikit-learn developers, n.d.-f).
+
+(This research was done with the assistance of AI)
+
+References
+CGIAR (n.d.) PlantVillage Nuru: Pest and disease monitoring using artificial intelligence. Available at:
+https://bigdata.cgiar.org/inspire/inspire-challenge-2017/pest-and-disease-monitoring-by-using-artificialintelligence/ (Accessed: 20 December 2026).
+IBM (n.d.-a) What is machine learning? Available at: https://www.ibm.com/think/topics/machine-learning
+(Accessed: 20 December 2026).
+IBM (n.d.-b) What is data science? Available at: https://www.ibm.com/think/topics/data-science (Accessed: 20
+December 2026).
+Mastercard (2026) How AI can help banks detect money mule accounts and stop scams. Available at:
+https://www.mastercard.com/za/en/news-and-trends/stories/2026/cybera-ai-scam-money-mule-accounts.html
+(Accessed: 20 December 2026).
+pandas developers (n.d.) User Guide. Available at: https://pandas.pydata.org/docs/user_guide/index.html
+(Accessed: 20 December 2026).
+scikit-learn developers (n.d.-a) Common pitfalls and recommended practices. Available at: https://scikitlearn.org/stable/common_pitfalls.html (Accessed: 20 December 2026).
+scikit-learn developers (n.d.-b) User Guide. Available at: https://scikit-learn.org/stable/user_guide.html (Accessed:
+20 December 2026).
+scikit-learn developers (n.d.-c) Preprocessing data. Available at:
+https://scikit-learn.org/stable/modules/preprocessing.html (Accessed: 20 December 2026).
+scikit-learn developers (n.d.-d) OneHotEncoder. Available at:
+https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html (Accessed: 20
+December 2026).
+scikit-learn developers (n.d.-e) Cross-validation: evaluating estimator performance. Available at: https://scikitlearn.org/stable/modules/cross_validation.html (Accessed: 20 December 2026).
+scikit-learn developers (n.d.-f) Pipelines and composite estimators. Available at:
+https://scikit-learn.org/stable/modules/compose.html (Accessed: 20 December 2026).
+World Bank (n.d.) Tala Finance: ML for credit scoring. Available at:
+https://airepository.worldbank.org/use-case/tala-finance-ml-credit-scoring (Accessed: 20 December 2026).
+AI assistance declaration
+I used ChatGPT to help organise the assignment, explain some machine learning concepts, draft and proofread
+sections, identify reference material and prepare example Python code. I reviewed the material against the cited
+IBM, pandas, World Bank, CGIAR, Mastercard and scikit-learn resources. I remain responsible for checking the
+accuracy, meaning and originality of the final submission.
